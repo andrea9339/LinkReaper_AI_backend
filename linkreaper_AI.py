@@ -458,6 +458,9 @@ def run_search(data, on_progress=None, stop_event=None):
     # Create CSV
     if ai_skipped:
         df1 = df1.assign(**{"controlla?": ""})
+    df1 = df1.assign(**{"Descrizione caso": ""})
+    if not df1.empty:
+        df1.iloc[0, -1] = case_description
     csv_string = df1.to_csv(index=False)
 
     with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.csv',
